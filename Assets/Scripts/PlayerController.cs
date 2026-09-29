@@ -1,0 +1,79 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+public class PlayerController : MonoBehaviour
+{
+    [Header("Movement")]
+    [SerializeField] private float moveSpeed = 3f;
+    [SerializeField] private float gravity = -9.8f;
+
+    [Header("Look")]
+    [SerializeField] private Transform playerCamera;
+    [SerializeField] private float lookSensitivity = 0.1f;
+    [SerializeField] private float maxLookAngle = 85f;
+
+    private CharacterController characterController;
+    private InputSystem_Actions inputActions;
+
+    private Vector2 moveInput;
+    private Vector2 lookInput;
+
+    private float verticalVelocity;
+    private float cameraPitch;
+
+    private void Awake()
+    {
+        characterController = GetComponent<CharacterController>();
+
+        inputActions = new InputSystem_Actions();
+    }
+
+    private void OnEnable()
+    {
+        inputActions.Enable();
+    }
+
+    private void OnDisable()
+    {
+        inputActions.Disable();
+    }
+
+    private void Update()
+    {
+        ReadInput();
+        Move();
+        Look();
+    }
+
+    private void ReadInput()
+    {
+        moveInput = inputActions.Player.Move.ReadValue<Vector2>();
+        lookInput = inputActions.Player.Look.ReadValue<Vector2>();
+    }
+
+    private void Move()
+    {
+        Vector3 move = transform.right * moveInput.x + transform.forward * moveInput.y;
+        move *= moveSpeed;
+        if(characterController.isGrounded && verticalVelocity < 0f)
+        {
+            verticalVelocity = -2f;
+        }
+        verticalVelocity += gravity * Time.deltaTime;
+        move.y = verticalVelocity;
+        characterController.Move(move * Time.deltaTime);
+    }
+
+    private void Look()
+    {
+        float mouseX = lookInput.x * lookSensitivity;
+        float mouseY = lookInput.y * lookSensitivity;
+
+        transform.Rotate(Vector3.up * mouseX);
+
+        cameraPitch -= mouseY;
+        cameraPitch = Mathf.Clamp(cameraPitch, -maxLookAngle, maxLookAngle);
+
+        playerCamera.localRotation = Quaternion.Euler(cameraPitch, 0f, 0f);
+    }
+}
