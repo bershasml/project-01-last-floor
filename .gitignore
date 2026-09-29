@@ -1,0 +1,53 @@
+# Unity generated folders
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+
+# Unity generated files
+*.log
+*.csproj
+*.unityproj
+*.sln
+*.slnx
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+
+# Visual Studio / IDE
+.vs/
+.vscode/
+.idea/
+
+# Gradle
+.gradle/
+
+# Generated build/export files
+ExportedObj/
+
+# Crash reports
+sysinfo.txt
+mono_crash.*
+
+# Unity packages / builds
+*.apk
+*.aab
+*.unitypackage
+
+# Blender temporary files
+*.blend1
+*.blend1.meta
+
+# OS files
+.DS_Store
+Thumbs.db
