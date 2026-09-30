@@ -22,6 +22,10 @@ public class PlayerController : MonoBehaviour
     private float verticalVelocity;
     private float cameraPitch;
 
+    private IInteractable currentInteractable;
+
+    public bool HasInteractable => (currentInteractable != null);
+
     private void Awake()
     {
         characterController = GetComponent<CharacterController>();
@@ -44,6 +48,7 @@ public class PlayerController : MonoBehaviour
         ReadInput();
         Move();
         Look();
+        DetectInteractable();
         Interact();
     }
 
@@ -83,15 +88,20 @@ public class PlayerController : MonoBehaviour
     {
         if(!inputActions.Player.Interact.WasPressedThisFrame()) { return; }
 
+        if (currentInteractable != null)
+        {
+            currentInteractable.Interact();
+        }
+    }
+
+    private void DetectInteractable()
+    {
+        currentInteractable = null;
         Ray ray = new Ray(playerCamera.position, playerCamera.forward);
 
         if(Physics.Raycast(ray, out RaycastHit hit, interactionDistance))
         {
-            IInteractable interactable = hit.collider.GetComponent<IInteractable>();
-            if(interactable != null)
-            {
-                interactable.Interact();
-            }
+            currentInteractable = hit.collider.GetComponent<IInteractable>();
         }
     }
 }
