@@ -11,6 +11,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private Transform playerCamera;
     [SerializeField] private float lookSensitivity = 0.1f;
     [SerializeField] private float maxLookAngle = 85f;
+    [SerializeField] private float interactionDistance = 3f;
 
     private CharacterController characterController;
     private InputSystem_Actions inputActions;
@@ -43,6 +44,7 @@ public class PlayerController : MonoBehaviour
         ReadInput();
         Move();
         Look();
+        Interact();
     }
 
     private void ReadInput()
@@ -75,5 +77,21 @@ public class PlayerController : MonoBehaviour
         cameraPitch = Mathf.Clamp(cameraPitch, -maxLookAngle, maxLookAngle);
 
         playerCamera.localRotation = Quaternion.Euler(cameraPitch, 0f, 0f);
+    }
+
+    private void Interact()
+    {
+        if(!inputActions.Player.Interact.WasPressedThisFrame()) { return; }
+
+        Ray ray = new Ray(playerCamera.position, playerCamera.forward);
+
+        if(Physics.Raycast(ray, out RaycastHit hit, interactionDistance))
+        {
+            IInteractable interactable = hit.collider.GetComponent<IInteractable>();
+            if(interactable != null)
+            {
+                interactable.Interact();
+            }
+        }
     }
 }
