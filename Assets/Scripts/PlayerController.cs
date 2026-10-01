@@ -101,7 +101,7 @@ public class PlayerController : MonoBehaviour
 
         if(Physics.Raycast(ray, out RaycastHit hit, interactionDistance))
         {
-            currentInteractable = hit.collider.GetComponent<IInteractable>();
+            currentInteractable = hit.collider.GetComponentInParent<IInteractable>();
         }
     }
 }
