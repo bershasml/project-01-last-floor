@@ -682,6 +682,32 @@ Format: FBX / GLTF
 Used for: Office window curtains  
 Modified: No
 
+### Cork Board
+
+Author: Jarlan Perez  
+Source: https://poly.pizza/m/5Ql0Sdq6fmy  
+License: CC BY  
+Format: OBJ / GLTF  
+Used for: Office wall decoration / bulletin board  
+Modified: No
+
+### Whiteboard
+
+Author: AroniaStudios  
+Source: https://poly.pizza/m/tqz30a7IQx  
+License: CC BY  
+Format: FBX / GLTF  
+Used for: Office wall whiteboard / meeting area prop  
+Modified: No
+
+### Air Conditioner
+
+Author: Poly by Google  
+Source: https://poly.pizza/m/5KohLH0xc8d  
+License: CC BY  
+Format: OBJ / GLTF  
+Used for: Office wall / climate control prop  
+Modified: No
 
 
 

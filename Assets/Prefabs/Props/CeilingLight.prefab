@@ -28,7 +28,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0.7069834, y: 0, z: 0, w: 0.7072302}
   m_LocalPosition: {x: 1.1386, y: 0.98573, z: 1.7495}
-  m_LocalScale: {x: 2.9907339, y: 2.9907336, z: 2.9907336}
+  m_LocalScale: {x: 2.9907339, y: 2.9907334, z: 2.9907334}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2152146674856292114}
@@ -141,7 +141,7 @@ Light:
   m_Type: 2
   m_Color: {r: 0.9996423, g: 1, b: 0.7877358, a: 1}
   m_Intensity: 1
-  m_Range: 10
+  m_Range: 5
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 0.5, y: 0.5}
