@@ -1089,7 +1089,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7d3c39fc7c254224e96bf0944d75b320, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LightSwitch
-  targetLight: {fileID: 1958208188}
+  targetLights:
+  - {fileID: 1958208188}
   switchRenderer: {fileID: 1519501450}
   audioSource: {fileID: 1356280282}
 --- !u!1 &832575517
