@@ -748,3 +748,31 @@ URL: https://ambientcg.com/view?id=Tiles027
 License: CC0 / Public Domain  
 Used for: Restroom floor  
 Modified: Yes — tiling and material settings adjusted in Unity
+
+### Appearance 05
+
+- **Author:** Universfield
+- **Source:** https://pixabay.com/sound-effects/appearance-05-142377/
+- **License:** Pixabay Content License
+- **Used for:** Horror tension sound when the player notices the mysterious silhouette
+- **Modified:** No
+
+
+
+## Audio
+
+### Positive Notification
+
+Source: Mixkit  
+Asset: Positive notification  
+License: Mixkit Sound Effects Free License  
+Used for: Task completion notification  
+Modified: No
+
+### Printer
+
+Author: jwestbury (Freesound)  
+Source: https://pixabay.com/sound-effects/technology-printer-106935/  
+License: Pixabay Content License  
+Used for: Office printer sound  
+Modified: No

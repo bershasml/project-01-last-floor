@@ -1,14 +1,19 @@
 using UnityEngine;
+using UnityEngine.Events;
 
 public class LightSwitch : MonoBehaviour, IInteractable
 {
     [SerializeField] private Transform lightsParent;
     [SerializeField] private AudioSource audioSource;
     [SerializeField] private int emissionMaterialIndex = 3;
+    [SerializeField] private UnityEvent onFirstBrokenPress;
+
+    private bool firstBrokenPressHandled = false;
 
     private Light[] targetLights;
     private Renderer[] lightRenderers;
     private bool isOn = false;
+    private bool isBroken = false;
 
     private void Start()
     {
@@ -19,6 +24,15 @@ public class LightSwitch : MonoBehaviour, IInteractable
 
     public void Interact()
     {
+        if(isBroken)
+        {
+            if (!firstBrokenPressHandled)
+            {
+                firstBrokenPressHandled = true;
+                onFirstBrokenPress?.Invoke();
+            }
+            return;
+        }
         isOn = !isOn;
         UpdateVisual();
         audioSource.Play();
@@ -41,5 +55,20 @@ public class LightSwitch : MonoBehaviour, IInteractable
                 );
             }
         }
+    }
+
+    public void BreakAndTurnOff()
+    {
+        isBroken = true;
+        isOn = false;
+        firstBrokenPressHandled = false;
+        UpdateVisual();
+    }
+
+    public void RestoreAndTurnOn()
+    {
+        isBroken = false;
+        isOn = true;
+        UpdateVisual();
     }
 }

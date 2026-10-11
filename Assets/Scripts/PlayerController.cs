@@ -11,7 +11,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private Transform playerCamera;
     [SerializeField] private float lookSensitivity = 0.1f;
     [SerializeField] private float maxLookAngle = 85f;
-    [SerializeField] private float interactionDistance = 3f;
+    [SerializeField] private float interactionDistance = 1f;
 
     private CharacterController characterController;
     private InputSystem_Actions inputActions;
@@ -21,6 +21,8 @@ public class PlayerController : MonoBehaviour
 
     private float verticalVelocity;
     private float cameraPitch;
+
+    private bool canControl = true;
 
     private IInteractable currentInteractable;
 
@@ -45,6 +47,10 @@ public class PlayerController : MonoBehaviour
 
     private void Update()
     {
+        if(!canControl)
+        {
+            return;
+        }
         ReadInput();
         Move();
         Look();
@@ -98,10 +104,14 @@ public class PlayerController : MonoBehaviour
     {
         currentInteractable = null;
         Ray ray = new Ray(playerCamera.position, playerCamera.forward);
-
-        if(Physics.Raycast(ray, out RaycastHit hit, interactionDistance))
+        if (Physics.Raycast(ray, out RaycastHit hit, interactionDistance))
         {
             currentInteractable = hit.collider.GetComponentInParent<IInteractable>();
         }
+    }
+
+    public void SetControlEnabled(bool enabled)
+    {
+        canControl = enabled;
     }
 }
